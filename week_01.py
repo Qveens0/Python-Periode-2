@@ -1,3 +1,4 @@
+
 print("Hello Periode 2!")
 
 # Player
@@ -13,8 +14,10 @@ items = ["Sword", "Shield", "Potion", "Bow"]
 for item in items:
     print(item)
 
-# Shop menu
-while True:
+
+# Functions
+
+def show_menu():
     print("\n=== Fantasy Item Shop ===")
     print("1. Buy Sword (50 gold)")
     print("2. Buy Shield (40 gold)")
@@ -23,55 +26,59 @@ while True:
     print("5. View Inventory")
     print("6. Exit Shop")
 
+
+def show_inventory(inventory):
+    print("\n========== YOUR INVENTORY ==========")
+
+    if len(inventory) == 0:
+        print("Your inventory is empty!")
+    else:
+        for item in inventory:
+            print(item)
+
+
+def can_buy(gold, price):
+    if gold >= price:
+        return True
+    else:
+        return False
+
+
+def buy_item(gold, inventory, item_name, price):
+    if can_buy(gold, price):
+        gold -= price
+        inventory.append(item_name)
+
+        print("You bought a", item_name + "!")
+        print("Remaining gold:", gold)
+    else:
+        print("You don't have enough gold to buy a", item_name + "!")
+
+    return gold
+
+
+# Shop menu
+
+while True:
+    show_menu()
+
     choice = input("What would you like to do? ")
 
     match choice:
         case "1":
-            if player_gold >= 50:
-                player_gold -= 50
-                inventory.append("Sword")
-                print("You bought a Sword!")
-                print("Remaining gold:", player_gold)
-            else:
-                print("You don't have enough gold to buy a Sword!")
+            player_gold = buy_item(player_gold, inventory, "Sword", 50)
 
         case "2":
-            if player_gold >= 40:
-                player_gold -= 40
-                inventory.append("Shield")
-                print("You bought a Shield!")
-                print("Remaining gold:", player_gold)
-            else:
-                print("You don't have enough gold to buy a Shield!")
+            player_gold = buy_item(player_gold, inventory, "Shield", 40)
 
         case "3":
-            if player_gold >= 20:
-                player_gold -= 20
-                inventory.append("Potion")
-                print("You bought a Potion!")
-                print("Remaining gold:", player_gold)
-            else:
-                print("You don't have enough gold to buy a Potion!")
+            player_gold = buy_item(player_gold, inventory, "Potion", 20)
 
         case "4":
-            if player_gold >= 60:
-                player_gold -= 60
-                inventory.append("Bow")
-                print("You bought a Bow!")
-                print("Remaining gold:", player_gold)
-            else:
-                print("You don't have enough gold to buy a Bow!")
+            player_gold = buy_item(player_gold, inventory, "Bow", 60)
 
         case "5":
-            print("\n========== YOUR INVENTORY ==========")
-
-            if len(inventory) == 0:
-                print("Your inventory is empty!")
-            else:
-                for item in items:
-                    count = inventory.count(item)
-                    if count > 0:
-                        print(item, "x", count)
+            show_inventory(inventory)
 
             print("Gold:", player_gold)
             input("\nPress Enter to return to the shop...")
